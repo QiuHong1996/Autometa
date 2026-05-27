@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f0fff4;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#e8f5e9;stop-opacity:1"/>
+    </linearGradient>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#388e3c"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="800" rx="12" fill="url(#bg)"/>
+  <text x="500" y="38" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2c3e50" text-anchor="middle">AutoMeta Agent 执行流程图 (ReAct Loop)</text>
+  <text x="500" y="60" font-family="Arial, sans-serif" font-size="12" fill="#666" text-anchor="middle">Reflection-Before-Action 模式 · Event-Driven 架构</text>
+
+  <!-- 1 -->
+  <rect x="50" y="90" width="900" height="55" rx="8" fill="#e3f2fd" filter="url(#shadow)"/>
+  <text x="500" y="122" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#1565c0" text-anchor="middle">1. 用户输入任务 (自然语言)</text>
+
+  <line x1="500" y1="145" x2="500" y2="165" stroke="#388e3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- 2 -->
+  <rect x="50" y="170" width="900" height="55" rx="8" fill="#e8f5e9" filter="url(#shadow)"/>
+  <text x="500" y="202" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">2. 初始化 Agent：显示遮罩、创建 AbortController、重置历史、status = running</text>
+
+  <line x1="500" y1="225" x2="500" y2="245" stroke="#388e3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- Loop Container -->
+  <rect x="30" y="250" width="940" height="420" rx="12" fill="none" stroke="#ff6f00" stroke-width="2.5" stroke-dasharray="8,4"/>
+  <text x="500" y="278" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#ff6f00" text-anchor="middle">[ 循环执行 Step 0 .. maxSteps ]</text>
+
+  <!-- OBSERVE -->
+  <rect x="60" y="300" width="260" height="90" rx="10" fill="#fff3e0" filter="url(#shadow)"/>
+  <text x="190" y="328" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#e65100" text-anchor="middle">OBSERVE (感知)</text>
+  <text x="190" y="350" font-family="Arial, sans-serif" font-size="11" fill="#555" text-anchor="middle">getBrowserState()</text>
+  <text x="190" y="367" font-family="Arial, sans-serif" font-size="10" fill="#777" text-anchor="middle">updateTree() → FlatDomTree</text>
+  <text x="190" y="382" font-family="Arial, sans-serif" font-size="10" fill="#777" text-anchor="middle">getPageInfo() → 视口/滚动</text>
+
+  <line x1="320" y1="345" x2="370" y2="345" stroke="#388e3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- THINK -->
+  <rect x="370" y="300" width="260" height="90" rx="10" fill="#e8eaf6" filter="url(#shadow)"/>
+  <text x="500" y="328" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#283593" text-anchor="middle">THINK (思考)</text>
+  <text x="500" y="350" font-family="Arial, sans-serif" font-size="11" fill="#555" text-anchor="middle">llm.invoke(messages, MacroTool)</text>
+  <text x="500" y="367" font-family="Arial, sans-serif" font-size="10" fill="#777" text-anchor="middle">组装 Prompt: System + User</text>
+  <text x="500" y="382" font-family="Arial, sans-serif" font-size="10" fill="#777" text-anchor="middle">+ History + Browser State</text>
+
+  <line x1="630" y1="345" x2="680" y2="345" stroke="#388e3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- ACT -->
+  <rect x="680" y="300" width="260" height="90" rx="10" fill="#fce4ec" filter="url(#shadow)"/>
+  <text x="810" y="328" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#c62828" text-anchor="middle">ACT (执行)</text>
+  <text x="810" y="350" font-family="Arial, sans-serif" font-size="11" fill="#555" text-anchor="middle">MacroTool.execute()</text>
+  <text x="810" y="367" font-family="Arial, sans-serif" font-size="10" fill="#777" text-anchor="middle">调用 Controller 方法</text>
+  <text x="810" y="382" font-family="Arial, sans-serif" font-size="10" fill="#777" text-anchor="middle">click / input / scroll / ...</text>
+
+  <!-- LLM Output Detail -->
+  <rect x="150" y="420" width="700" height="120" rx="10" fill="#fafafa" stroke="#667eea" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="500" y="445" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#667eea" text-anchor="middle">LLM 输出格式 (Reflection-Before-Action)</text>
+  <text x="500" y="468" font-family="monospace" font-size="11" fill="#333" text-anchor="middle">{ "evaluation_previous_goal": "上一步结果分析",</text>
+  <text x="500" y="485" font-family="monospace" font-size="11" fill="#333" text-anchor="middle">  "memory": "需要记住的关键信息",</text>
+  <text x="500" y="502" font-family="monospace" font-size="11" fill="#333" text-anchor="middle">  "next_goal": "下一步目标",</text>
+  <text x="500" y="519" font-family="monospace" font-size="11" fill="#333" text-anchor="middle">  "action": { "click_element_by_index": { "index": 42 } } }</text>
+
+  <path d="M 810,390 L 810,480" stroke="#ff6f00" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="810" y="495" font-family="Arial, sans-serif" font-size="10" fill="#ff6f00" text-anchor="middle">记录 Step</text>
+  <text x="810" y="508" font-family="Arial, sans-serif" font-size="10" fill="#ff6f00" text-anchor="middle">Wait 0.4s</text>
+  <text x="810" y="521" font-family="Arial, sans-serif" font-size="10" fill="#ff6f00" text-anchor="middle">→ 回到 OBSERVE</text>
+
+  <rect x="350" y="560" width="300" height="40" rx="20" fill="#e0f2f1" filter="url(#shadow)"/>
+  <text x="500" y="585" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#00695c" text-anchor="middle">检查: action == 'done' ? 返回结果并退出循环</text>
+
+  <line x1="500" y1="540" x2="500" y2="560" stroke="#388e3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="500" y1="600" x2="500" y2="620" stroke="#388e3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- 4 -->
+  <rect x="50" y="625" width="900" height="55" rx="8" fill="#fff8e1" filter="url(#shadow)"/>
+  <text x="500" y="657" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#f57f17" text-anchor="middle">4. 清理：移除高亮、隐藏遮罩、status = completed | error</text>
+
+  <line x1="500" y1="680" x2="500" y2="700" stroke="#388e3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- 5 -->
+  <rect x="50" y="705" width="900" height="55" rx="8" fill="#e8f5e9" filter="url(#shadow)"/>
+  <text x="500" y="737" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#2e7d32" text-anchor="middle">5. 返回 ExecutionResult { success, data, history }</text>
+
+  <!-- Event System Side Note -->
+  <rect x="750" y="90" width="220" height="140" rx="8" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="860" y="115" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#7b1fa2" text-anchor="middle">事件系统 (EventTarget)</text>
+  <text x="770" y="140" font-family="monospace" font-size="10" fill="#555">statuschange</text>
+  <text x="770" y="158" font-family="monospace" font-size="10" fill="#555">historychange</text>
+  <text x="770" y="176" font-family="monospace" font-size="10" fill="#555">activity (transient)</text>
+  <text x="770" y="194" font-family="monospace" font-size="10" fill="#555">dispose</text>
+  <text x="860" y="215" font-family="Arial, sans-serif" font-size="9" fill="#7b1fa2" text-anchor="middle">← extends EventTarget</text>
+</svg>

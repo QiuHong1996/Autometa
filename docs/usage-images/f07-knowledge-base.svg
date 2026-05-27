@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="850" viewBox="0 0 800 850">
+<rect width="800" height="850" fill="#f0f4f8"/>
+<text x="400" y="36" font-family="Arial" font-size="22" font-weight="bold" fill="#1a237e" text-anchor="middle">功能7: 网页知识库 - 操作流程</text>
+<rect x="275" y="58" width="250" height="38" rx="20" fill="#1565c0"/><text x="400" y="81" font-family="Arial" font-size="14" font-weight="bold" fill="white" text-anchor="middle">开始: 进入「知识库」</text>
+<line x1="400" y1="96" x2="400" y2="118" stroke="#555" stroke-width="2"/><polygon points="397,118 403,118 400,124" fill="#555"/>
+<rect x="175" y="118" width="450" height="38" rx="6" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/><text x="400" y="141" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">输入目标网站 URL</text>
+<line x1="400" y1="156" x2="400" y2="178" stroke="#555" stroke-width="2"/><polygon points="397,178 403,178 400,184" fill="#555"/>
+<rect x="150" y="178" width="500" height="50" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/><text x="400" y="197" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">Agent 自动爬取页面内容</text><text x="400" y="215" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">遍历页面 -> 提取文本/图片/链接 -> 结构化数据</text>
+<line x1="400" y1="228" x2="400" y2="250" stroke="#555" stroke-width="2"/><polygon points="397,250 403,250 400,256" fill="#555"/>
+<rect x="150" y="250" width="500" height="54" rx="6" fill="#ffe0b2" stroke="#e65100" stroke-width="1.5"/><text x="400" y="271" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">知识库整理</text><text x="400" y="289" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">分类标签 | 关键词提取 | 内容摘要 | 关联关系</text>
+<line x1="400" y1="304" x2="400" y2="326" stroke="#555" stroke-width="2"/><polygon points="397,326 403,326 400,332" fill="#555"/>
+<rect x="200" y="326" width="400" height="38" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1.5"/><text x="400" y="349" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">存储到本地数据库</text>
+<line x1="400" y1="364" x2="400" y2="386" stroke="#555" stroke-width="2"/><polygon points="397,386 403,386 400,392" fill="#555"/>
+<rect x="175" y="386" width="450" height="50" rx="6" fill="#f8bbd0" stroke="#c62828" stroke-width="1.5"/><text x="400" y="405" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">搜索知识库</text><text x="400" y="423" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">输入关键词 -> 快速检索匹配内容 -> 显示结果</text>
+<line x1="400" y1="436" x2="400" y2="458" stroke="#555" stroke-width="2"/><polygon points="397,458 403,458 400,464" fill="#555"/>
+<rect x="175" y="458" width="450" height="50" rx="6" fill="#b2dfdb" stroke="#00695c" stroke-width="1.5"/><text x="400" y="477" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">浏览知识分类</text><text x="400" y="495" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">按标签/类别浏览 | 查看完整内容 | 溯源链接</text>
+<line x1="400" y1="508" x2="400" y2="530" stroke="#555" stroke-width="2"/><polygon points="397,530 403,530 400,536" fill="#555"/>
+<rect x="175" y="530" width="450" height="50" rx="6" fill="#c5cae9" stroke="#283593" stroke-width="1.5"/><text x="400" y="549" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">在任务中使用知识库</text><text x="400" y="567" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">Agent 自动引用知识辅助决策</text>
+<line x1="400" y1="580" x2="400" y2="602" stroke="#555" stroke-width="2"/><polygon points="397,602 403,602 400,608" fill="#555"/>
+<polygon points="400,602 475,620 400,638 325,620" fill="#fff9c4" stroke="#f9a825" stroke-width="2"/><text x="400" y="625" font-family="Arial" font-size="12" fill="#f57f17" text-anchor="middle" font-weight="bold">更新知识?</text>
+<text x="520" y="606" font-family="Arial" font-size="12" fill="#2e7d32" font-weight="bold">是 -></text>
+<line x1="475" y1="620" x2="620" y2="620" stroke="#43a047" stroke-width="2"/>
+<polygon points="618,614 626,620 618,626" fill="#43a047"/>
+<rect x="620" y="600" width="150" height="38" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="695" y="624" font-family="Arial" font-size="12" fill="#1b5e20" text-anchor="middle" font-weight="bold">重新爬取更新</text>
+<text x="400" y="658" font-family="Arial" font-size="12" fill="#555" font-weight="bold">否</text>
+<line x1="400" y1="638" x2="400" y2="670" stroke="#555" stroke-width="2"/><polygon points="397,670 403,670 400,676" fill="#555"/>
+<rect x="275" y="670" width="250" height="38" rx="20" fill="#43a047"/><text x="400" y="693" font-family="Arial" font-size="14" font-weight="bold" fill="white" text-anchor="middle">完成: 知识库就绪</text>
+<rect x="20" y="118" width="110" height="200" rx="6" fill="white" stroke="#ccc" stroke-width="1"/><text x="28" y="136" font-family="Arial" font-size="10" font-weight="bold" fill="#555">知识库功能:</text><text x="28" y="154" font-family="Arial" font-size="9" fill="#333">  自动爬取</text><text x="28" y="171" font-family="Arial" font-size="9" fill="#333">  内容提取</text><text x="28" y="188" font-family="Arial" font-size="9" fill="#333">  分类标签</text><text x="28" y="205" font-family="Arial" font-size="9" fill="#333">  关键词搜索</text><text x="28" y="222" font-family="Arial" font-size="9" fill="#333">  内容摘要</text><text x="28" y="239" font-family="Arial" font-size="9" fill="#333">  关联溯源</text><text x="28" y="256" font-family="Arial" font-size="9" fill="#333">  任务引用</text><text x="28" y="273" font-family="Arial" font-size="9" fill="#333">  增量更新</text>
+</svg>

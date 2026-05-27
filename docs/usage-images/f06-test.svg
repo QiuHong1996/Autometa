@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="950" viewBox="0 0 800 950">
+<rect width="800" height="950" fill="#f0f4f8"/>
+<text x="400" y="36" font-family="Arial" font-size="22" font-weight="bold" fill="#1a237e" text-anchor="middle">功能6: 测试用例执行 - 操作流程</text>
+<rect x="275" y="58" width="250" height="38" rx="20" fill="#1565c0"/><text x="400" y="81" font-family="Arial" font-size="14" font-weight="bold" fill="white" text-anchor="middle">开始: 选择「测试用例」</text>
+<line x1="400" y1="96" x2="400" y2="118" stroke="#555" stroke-width="2"/><polygon points="397,118 403,118 400,124" fill="#555"/>
+<rect x="175" y="118" width="450" height="50" rx="6" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/><text x="400" y="137" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">加载测试用例</text><text x="400" y="155" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">从列表选择或用自然语言描述测试步骤</text>
+<line x1="400" y1="168" x2="400" y2="190" stroke="#555" stroke-width="2"/><polygon points="397,190 403,190 400,196" fill="#555"/>
+<rect x="175" y="190" width="450" height="50" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/><text x="400" y="209" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">Agent 解析测试步骤</text><text x="400" y="227" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">将自然语言测试描述转化为可执行操作序列</text>
+<line x1="400" y1="240" x2="400" y2="262" stroke="#555" stroke-width="2"/><polygon points="397,262 403,262 400,268" fill="#555"/>
+<rect x="150" y="262" width="500" height="54" rx="6" fill="#ffe0b2" stroke="#e65100" stroke-width="1.5"/><text x="400" y="283" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">自动执行测试</text><text x="400" y="301" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">逐步操作 -> 观察结果 -> 断言验证 -> 记录状态</text>
+<line x1="400" y1="316" x2="400" y2="338" stroke="#555" stroke-width="2"/><polygon points="397,338 403,338 400,344" fill="#555"/>
+<rect x="150" y="338" width="500" height="54" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1.5"/><text x="400" y="359" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">实时显示执行进度</text><text x="400" y="377" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">当前步骤高亮 | Pass/Fail 状态 | 截图记录</text>
+<line x1="400" y1="392" x2="400" y2="414" stroke="#555" stroke-width="2"/><polygon points="397,414 403,414 400,420" fill="#555"/>
+<polygon points="400,414 475,432 400,450 325,432" fill="#fff9c4" stroke="#f9a825" stroke-width="2"/><text x="400" y="437" font-family="Arial" font-size="12" fill="#f57f17" text-anchor="middle" font-weight="bold">断言通过?</text>
+<text x="520" y="418" font-family="Arial" font-size="12" fill="#2e7d32" font-weight="bold">是 -></text>
+<line x1="475" y1="432" x2="620" y2="432" stroke="#43a047" stroke-width="2"/>
+<polygon points="618,426 626,432 618,438" fill="#43a047"/>
+<rect x="620" y="412" width="150" height="38" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="695" y="436" font-family="Arial" font-size="12" fill="#1b5e20" text-anchor="middle" font-weight="bold">标记 PASS</text>
+<text x="400" y="470" font-family="Arial" font-size="12" fill="#c62828" font-weight="bold">否</text>
+<line x1="400" y1="450" x2="400" y2="485" stroke="#555" stroke-width="2"/><polygon points="397,485 403,485 400,491" fill="#555"/>
+<rect x="250" y="485" width="300" height="38" rx="6" fill="#f8bbd0" stroke="#c62828" stroke-width="1.5"/><text x="400" y="508" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">标记 FAIL + 记录失败原因</text>
+<line x1="400" y1="523" x2="400" y2="545" stroke="#555" stroke-width="2"/><polygon points="397,545 403,545 400,551" fill="#555"/>
+<polygon points="400,545 475,563 400,581 325,563" fill="#fff9c4" stroke="#f9a825" stroke-width="2"/><text x="400" y="568" font-family="Arial" font-size="12" fill="#f57f17" text-anchor="middle" font-weight="bold">还有步骤?</text>
+<text x="250" y="548" font-family="Arial" font-size="12" fill="#ef6c00" font-weight="bold">是</text>
+<path d="M 325,563 L 180,563 L 180,280 L 270,280" stroke="#ef6c00" stroke-width="2" stroke-dasharray="6,3"/>
+<polygon points="268,274 272,282 276,278" fill="#ef6c00"/>
+<text x="520" y="548" font-family="Arial" font-size="12" fill="#2e7d32" font-weight="bold">否 -></text>
+<line x1="475" y1="563" x2="620" y2="563" stroke="#43a047" stroke-width="2"/>
+<polygon points="618,557 626,563 618,569" fill="#43a047"/>
+<rect x="620" y="543" width="150" height="38" rx="6" fill="#b2dfdb" stroke="#00695c" stroke-width="1.5"/>
+<text x="695" y="567" font-family="Arial" font-size="12" fill="#004d40" text-anchor="middle" font-weight="bold">生成测试报告</text>
+<line x1="695" y1="581" x2="695" y2="770" stroke="#555" stroke-width="2"/>
+<line x1="695" y1="770" x2="400" y2="770" stroke="#555" stroke-width="2"/>
+<polygon points="397,770 403,770 400,776" fill="#555"/>
+<rect x="275" y="770" width="250" height="38" rx="20" fill="#43a047"/><text x="400" y="793" font-family="Arial" font-size="14" font-weight="bold" fill="white" text-anchor="middle">完成: 输出测试报告</text>
+<rect x="20" y="118" width="110" height="200" rx="6" fill="white" stroke="#ccc" stroke-width="1"/><text x="28" y="136" font-family="Arial" font-size="10" font-weight="bold" fill="#555">测试支持:</text><text x="28" y="154" font-family="Arial" font-size="9" fill="#333">  自然语言</text><text x="28" y="171" font-family="Arial" font-size="9" fill="#333">  自动断言</text><text x="28" y="188" font-family="Arial" font-size="9" fill="#333">  截图记录</text><text x="28" y="205" font-family="Arial" font-size="9" fill="#333">  步骤回放</text><text x="28" y="222" font-family="Arial" font-size="9" fill="#333">  失败定位</text><text x="28" y="239" font-family="Arial" font-size="9" fill="#333">  报告导出</text><text x="28" y="256" font-family="Arial" font-size="9" fill="#333">  批量执行</text><text x="28" y="273" font-family="Arial" font-size="9" fill="#333">  重试机制</text>
+</svg>

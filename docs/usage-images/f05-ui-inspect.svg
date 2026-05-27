@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+<rect width="800" height="800" fill="#f0f4f8"/>
+<text x="400" y="36" font-family="Arial" font-size="22" font-weight="bold" fill="#1a237e" text-anchor="middle">功能5: 网页 UI 检查 - 操作流程</text>
+<rect x="275" y="58" width="250" height="38" rx="20" fill="#1565c0"/><text x="400" y="81" font-family="Arial" font-size="14" font-weight="bold" fill="white" text-anchor="middle">开始: 进入「UI 检查」模式</text>
+<line x1="400" y1="96" x2="400" y2="118" stroke="#555" stroke-width="2"/><polygon points="397,118 403,118 400,124" fill="#555"/>
+<rect x="175" y="118" width="450" height="38" rx="6" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/><text x="400" y="141" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">捕获当前页面 DOM 结构</text>
+<line x1="400" y1="156" x2="400" y2="178" stroke="#555" stroke-width="2"/><polygon points="397,178 403,178 400,184" fill="#555"/>
+<rect x="175" y="178" width="450" height="50" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/><text x="400" y="197" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">解析为 Flat DOM Tree</text><text x="400" y="215" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">每个可交互元素分配唯一 index + 坐标</text>
+<line x1="400" y1="228" x2="400" y2="250" stroke="#555" stroke-width="2"/><polygon points="397,250 403,250 400,256" fill="#555"/>
+<rect x="175" y="250" width="450" height="50" rx="6" fill="#ffe0b2" stroke="#e65100" stroke-width="1.5"/><text x="400" y="269" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">生成 SimulatorMask 遮罩层</text><text x="400" y="287" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">覆盖页面,拦截用户直接操作,保护操作环境</text>
+<line x1="400" y1="300" x2="400" y2="322" stroke="#555" stroke-width="2"/><polygon points="397,322 403,322 400,328" fill="#555"/>
+<rect x="175" y="322" width="450" height="50" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1.5"/><text x="400" y="341" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">元素高亮 + 编号标注</text><text x="400" y="359" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">鼠标悬停显示元素信息(index, tag, attributes)</text>
+<line x1="400" y1="372" x2="400" y2="394" stroke="#555" stroke-width="2"/><polygon points="397,394 403,394 400,400" fill="#555"/>
+<rect x="150" y="394" width="500" height="54" rx="6" fill="#f8bbd0" stroke="#c62828" stroke-width="1.5"/><text x="400" y="415" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">检查 UI 元素</text><text x="400" y="433" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">点击元素查看详细属性 | 定位 DOM 位置</text>
+<line x1="400" y1="448" x2="400" y2="470" stroke="#555" stroke-width="2"/><polygon points="397,470 403,470 400,476" fill="#555"/>
+<rect x="150" y="470" width="500" height="54" rx="6" fill="#b2dfdb" stroke="#00695c" stroke-width="1.5"/><text x="400" y="491" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">可用操作</text><text x="400" y="509" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">验证元素可访问性 | 检查表单字段 | 查看样式布局</text>
+<line x1="400" y1="524" x2="400" y2="546" stroke="#555" stroke-width="2"/><polygon points="397,546 403,546 400,552" fill="#555"/>
+<polygon points="400,546 475,564 400,582 325,564" fill="#fff9c4" stroke="#f9a825" stroke-width="2"/><text x="400" y="569" font-family="Arial" font-size="12" fill="#f57f17" text-anchor="middle" font-weight="bold">完成检查?</text>
+<text x="520" y="550" font-family="Arial" font-size="12" fill="#2e7d32" font-weight="bold">是 -></text>
+<line x1="475" y1="564" x2="620" y2="564" stroke="#43a047" stroke-width="2"/>
+<polygon points="618,558 626,564 618,570" fill="#43a047"/>
+<rect x="620" y="544" width="150" height="38" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="695" y="568" font-family="Arial" font-size="12" fill="#1b5e20" text-anchor="middle" font-weight="bold">移除遮罩层</text>
+<text x="400" y="602" font-family="Arial" font-size="12" fill="#555" font-weight="bold">否</text>
+<line x1="400" y1="582" x2="400" y2="620" stroke="#555" stroke-width="2"/><polygon points="397,620 403,620 400,626" fill="#555"/>
+<rect x="275" y="620" width="250" height="38" rx="20" fill="#43a047"/><text x="400" y="643" font-family="Arial" font-size="14" font-weight="bold" fill="white" text-anchor="middle">完成: 恢复正常浏览</text>
+<rect x="20" y="118" width="110" height="170" rx="6" fill="white" stroke="#ccc" stroke-width="1"/><text x="28" y="136" font-family="Arial" font-size="10" font-weight="bold" fill="#555">检查内容:</text><text x="28" y="154" font-family="Arial" font-size="9" fill="#333">  DOM 结构</text><text x="28" y="171" font-family="Arial" font-size="9" fill="#333">  元素属性</text><text x="28" y="188" font-family="Arial" font-size="9" fill="#333">  表单字段</text><text x="28" y="205" font-family="Arial" font-size="9" fill="#333">  样式布局</text><text x="28" y="222" font-family="Arial" font-size="9" fill="#333">  可访问性</text><text x="28" y="239" font-family="Arial" font-size="9" fill="#333">  交互元素</text>
+</svg>

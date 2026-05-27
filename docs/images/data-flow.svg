@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fffde7;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#fff8e1;stop-opacity:1"/>
+    </linearGradient>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#ff6f00"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="500" rx="12" fill="url(#bg)"/>
+  <text x="500" y="38" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2c3e50" text-anchor="middle">AutoMeta 数据流图</text>
+
+  <!-- Step 1 -->
+  <circle cx="80" cy="120" r="40" fill="#4facfe" filter="url(#shadow)"/>
+  <text x="80" y="116" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">用户</text>
+  <text x="80" y="132" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">输入</text>
+
+  <line x1="120" y1="120" x2="200" y2="120" stroke="#ff6f00" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+  <text x="160" y="110" font-family="Arial, sans-serif" font-size="10" fill="#ff6f00" text-anchor="middle">任务文本</text>
+
+  <!-- Step 2 -->
+  <rect x="210" y="80" width="160" height="80" rx="10" fill="#e8f5e9" filter="url(#shadow)"/>
+  <text x="290" y="110" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#2e7d32" text-anchor="middle">AutoMeta Agent</text>
+  <text x="290" y="130" font-family="Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">execute(task)</text>
+  <text x="290" y="148" font-family="Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">EventTarget dispatch</text>
+
+  <line x1="370" y1="120" x2="430" y2="120" stroke="#ff6f00" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+  <text x="400" y="110" font-family="Arial, sans-serif" font-size="10" fill="#ff6f00" text-anchor="middle">Browser State</text>
+
+  <!-- Step 3 -->
+  <rect x="440" y="80" width="160" height="80" rx="10" fill="#e3f2fd" filter="url(#shadow)"/>
+  <text x="520" y="110" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#1565c0" text-anchor="middle">AutoMeta Controller</text>
+  <text x="520" y="130" font-family="Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">DOM → Flat Tree</text>
+  <text x="520" y="148" font-family="Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Dehydrate → Prompt</text>
+
+  <line x1="600" y1="120" x2="660" y2="120" stroke="#ff6f00" stroke-width="2.5" marker-end="url(#arrowhead)"/>
+  <text x="630" y="110" font-family="Arial, sans-serif" font-size="10" fill="#ff6f00" text-anchor="middle">Messages</text>
+
+  <!-- Step 4 -->
+  <rect x="670" y="80" width="160" height="80" rx="10" fill="#f3e5f5" filter="url(#shadow)"/>
+  <text x="750" y="110" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#7b1fa2" text-anchor="middle">AutoMeta LLMs</text>
+  <text x="750" y="130" font-family="Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">OpenAI API Call</text>
+  <text x="750" y="148" font-family="Arial, sans-serif" font-size="10" fill="#555" text-anchor="middle">Reflection + Action</text>
+
+  <!-- action back -->
+  <path d="M 750,160 L 750,200 L 520,200 L 520,160" stroke="#ff6f00" stroke-width="2.5" marker-end="url(#arrowhead)" fill="none"/>
+  <text x="640" y="195" font-family="Arial, sans-serif" font-size="10" fill="#ff6f00" text-anchor="middle">Tool Action</text>
+
+  <!-- result back -->
+  <path d="M 290,160 L 290,200 L 520,200" stroke="#ff6f00" stroke-width="2" stroke-dasharray="6,3" fill="none"/>
+  <text x="390" y="215" font-family="Arial, sans-serif" font-size="10" fill="#ff6f00" text-anchor="middle">Execution Result</text>
+
+  <!-- LLM API -->
+  <rect x="670" y="280" width="160" height="60" rx="10" fill="#fff3e0" stroke="#ff6f00" stroke-width="2"/>
+  <text x="750" y="315" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e65100" text-anchor="middle">LLM API (外部)</text>
+
+  <line x1="750" y1="160" x2="750" y2="280" stroke="#ff6f00" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- Extension data flow -->
+  <rect x="30" y="360" width="940" height="120" rx="10" fill="rgba(255,255,255,0.8)" stroke="#4facfe" stroke-width="1.5"/>
+  <text x="500" y="385" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#4facfe" text-anchor="middle">Chrome 扩展数据流 (Message Passing)</text>
+
+  <rect x="60" y="405" width="160" height="55" rx="8" fill="#e3f2fd"/>
+  <text x="140" y="437" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1565c0" text-anchor="middle">Side Panel (React)</text>
+
+  <line x1="220" y1="432" x2="280" y2="432" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <rect x="290" y="405" width="160" height="55" rx="8" fill="#e8f5e9"/>
+  <text x="370" y="437" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#2e7d32" text-anchor="middle">Background Worker</text>
+
+  <line x1="450" y1="432" x2="510" y2="432" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <rect x="520" y="405" width="180" height="55" rx="8" fill="#fff3e0"/>
+  <text x="610" y="437" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#e65100" text-anchor="middle">Content Script (页面)</text>
+
+  <text x="500" y="475" font-family="Arial, sans-serif" font-size="10" fill="#666" text-anchor="middle">tabControl → 标签管理 · pageControl → DOM操作 · deepSearch → DFS爬取 · securityCheck → 安全分析</text>
+</svg>

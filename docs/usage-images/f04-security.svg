@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="950" viewBox="0 0 800 950">
+<rect width="800" height="950" fill="#f0f4f8"/>
+<text x="400" y="36" font-family="Arial" font-size="22" font-weight="bold" fill="#1a237e" text-anchor="middle">功能4: 界面安全检查 - 操作流程</text>
+<rect x="275" y="58" width="250" height="38" rx="20" fill="#1565c0"/><text x="400" y="81" font-family="Arial" font-size="14" font-weight="bold" fill="white" text-anchor="middle">开始: 点击「安全检查」</text>
+<line x1="400" y1="96" x2="400" y2="118" stroke="#555" stroke-width="2"/><polygon points="397,118 403,118 400,124" fill="#555"/>
+<rect x="150" y="118" width="500" height="50" rx="6" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/><text x="400" y="137" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">Agent 扫描当前页面 DOM 结构</text><text x="400" y="155" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">检测表单元素、链接、脚本、敏感字段</text>
+<line x1="400" y1="168" x2="400" y2="190" stroke="#555" stroke-width="2"/><polygon points="397,190 403,190 400,196" fill="#555"/>
+<rect x="150" y="190" width="500" height="50" rx="6" fill="#ffe0b2" stroke="#e65100" stroke-width="1.5"/><text x="400" y="209" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">安全分析引擎</text><text x="400" y="227" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">XSS 风险 | CSRF 隐患 | 敏感数据暴露 | 权限越权</text>
+<line x1="400" y1="240" x2="400" y2="262" stroke="#555" stroke-width="2"/><polygon points="397,262 403,262 400,268" fill="#555"/>
+<rect x="125" y="262" width="550" height="72" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1.5"/><text x="400" y="292" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">生成安全报告</text><text x="400" y="310" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">高风险(红):SQL注入/XSS | 中风险(橙):不安全表单 | 低风险(黄):信息泄露</text>
+<line x1="400" y1="334" x2="400" y2="356" stroke="#555" stroke-width="2"/><polygon points="397,356 403,356 400,362" fill="#555"/>
+<rect x="150" y="356" width="500" height="50" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/><text x="400" y="375" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">侧边栏展示报告</text><text x="400" y="393" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">风险分类统计 | 详细漏洞说明 | 修复建议</text>
+<line x1="400" y1="406" x2="400" y2="428" stroke="#555" stroke-width="2"/><polygon points="397,428 403,428 400,434" fill="#555"/>
+<rect x="150" y="428" width="500" height="50" rx="6" fill="#f8bbd0" stroke="#c62828" stroke-width="1.5"/><text x="400" y="447" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">页面高亮标记风险元素</text><text x="400" y="465" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">红色边框=高风险 | 橙色边框=中风险</text>
+<line x1="400" y1="478" x2="400" y2="500" stroke="#555" stroke-width="2"/><polygon points="397,500 403,500 400,506" fill="#555"/>
+<rect x="150" y="500" width="500" height="54" rx="6" fill="#b2dfdb" stroke="#00695c" stroke-width="1.5"/><text x="400" y="521" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">交互式查看</text><text x="400" y="539" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">点击报告条目 -> 自动定位到页面风险元素</text>
+<line x1="400" y1="554" x2="400" y2="576" stroke="#555" stroke-width="2"/><polygon points="397,576 403,576 400,582" fill="#555"/>
+<polygon points="400,576 475,594 400,612 325,594" fill="#fff9c4" stroke="#f9a825" stroke-width="2"/><text x="400" y="599" font-family="Arial" font-size="12" fill="#f57f17" text-anchor="middle" font-weight="bold">导出报告?</text>
+<text x="520" y="580" font-family="Arial" font-size="12" fill="#2e7d32" font-weight="bold">是 -></text>
+<line x1="475" y1="594" x2="620" y2="594" stroke="#43a047" stroke-width="2"/>
+<polygon points="618,588 626,594 618,600" fill="#43a047"/>
+<rect x="620" y="574" width="150" height="38" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="695" y="598" font-family="Arial" font-size="12" fill="#1b5e20" text-anchor="middle" font-weight="bold">导出 JSON/PDF</text>
+<text x="400" y="632" font-family="Arial" font-size="12" fill="#555" font-weight="bold">否</text>
+<line x1="400" y1="612" x2="400" y2="650" stroke="#555" stroke-width="2"/><polygon points="397,650 403,650 400,656" fill="#555"/>
+<rect x="275" y="650" width="250" height="38" rx="20" fill="#43a047"/><text x="400" y="673" font-family="Arial" font-size="14" font-weight="bold" fill="white" text-anchor="middle">完成: 报告已保存</text>
+<rect x="20" y="118" width="110" height="200" rx="6" fill="white" stroke="#ccc" stroke-width="1"/><text x="28" y="136" font-family="Arial" font-size="10" font-weight="bold" fill="#555">检测项目:</text><text x="28" y="154" font-family="Arial" font-size="9" fill="#333">  XSS 漏洞</text><text x="28" y="171" font-family="Arial" font-size="9" fill="#333">  CSRF 风险</text><text x="28" y="188" font-family="Arial" font-size="9" fill="#333">  SQL 注入</text><text x="28" y="205" font-family="Arial" font-size="9" fill="#333">  敏感字段</text><text x="28" y="222" font-family="Arial" font-size="9" fill="#333">  权限越权</text><text x="28" y="239" font-family="Arial" font-size="9" fill="#333">  不安全表单</text><text x="28" y="256" font-family="Arial" font-size="9" fill="#333">  脚本风险</text><text x="28" y="273" font-family="Arial" font-size="9" fill="#333">  信息泄露</text>
+</svg>

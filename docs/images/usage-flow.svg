@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="900" viewBox="0 0 1000 900">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8eaf6;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#c5cae9;stop-opacity:1"/>
+    </linearGradient>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#283593"/>
+    </marker>
+    <linearGradient id="s1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="s2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#43e97b;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#38f9d7;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="s3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="s4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#fa709a;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#fee140;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="s5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#a18cd1;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#fbc2eb;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="s6" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="s7" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#ffecd2;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#fcb69f;stop-opacity:1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="900" rx="12" fill="url(#bg)"/>
+  <text x="500" y="38" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2c3e50" text-anchor="middle">AutoMeta 使用流程图</text>
+
+  <!-- Step 1 -->
+  <rect x="100" y="80" width="800" height="80" rx="12" fill="url(#s1)" filter="url(#shadow)"/>
+  <text x="130" y="110" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white">步骤 1：安装 / 集成</text>
+  <text x="130" y="138" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 方式 A：安装 Chrome 扩展 (MV3) — 侧边栏直接可用</text>
+  <text x="600" y="110" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 方式 B：npm install autometa</text>
+  <text x="600" y="130" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 方式 C：引入 IIFE Script 标签</text>
+
+  <line x1="500" y1="160" x2="500" y2="195" stroke="#283593" stroke-width="3" marker-end="url(#arrowhead)"/>
+
+  <!-- Step 2 -->
+  <rect x="100" y="200" width="800" height="80" rx="12" fill="url(#s2)" filter="url(#shadow)"/>
+  <text x="130" y="230" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white">步骤 2：配置 LLM</text>
+  <text x="130" y="258" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 填入 OpenAI 兼容的 API 地址和 Key</text>
+  <text x="500" y="230" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 选择模型 (GPT-4o / Claude / Qwen 等)</text>
+  <text x="500" y="250" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 支持自定义 fetch (代理/认证)</text>
+  <text x="500" y="270" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 设置语言 (中/英)</text>
+
+  <line x1="500" y1="280" x2="500" y2="315" stroke="#283593" stroke-width="3" marker-end="url(#arrowhead)"/>
+
+  <!-- Step 3 -->
+  <rect x="100" y="320" width="800" height="80" rx="12" fill="url(#s3)" filter="url(#shadow)"/>
+  <text x="130" y="350" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white">步骤 3：打开目标网页</text>
+  <text x="130" y="378" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 扩展模式：在任意网页中打开侧边栏</text>
+  <text x="500" y="350" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• Script 模式：在目标页面初始化 AutoMeta</text>
+  <text x="500" y="370" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• Agent 自动读取页面 DOM 状态</text>
+  <text x="500" y="390" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• SimulatorMask 遮罩保护操作环境</text>
+
+  <line x1="500" y1="400" x2="500" y2="435" stroke="#283593" stroke-width="3" marker-end="url(#arrowhead)"/>
+
+  <!-- Step 4 -->
+  <rect x="100" y="440" width="800" height="100" rx="12" fill="url(#s4)" filter="url(#shadow)"/>
+  <text x="130" y="470" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white">步骤 4：输入自然语言任务</text>
+  <text x="130" y="498" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• "帮我填写表单：姓名张三，邮箱zhang@example.com"</text>
+  <text x="600" y="470" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• "爬取这个网站所有产品链接并导出"</text>
+  <text x="600" y="490" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• "搜索并收集相关页面内容"</text>
+  <text x="130" y="520" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 支持中文和英文指令</text>
+  <text x="400" y="520" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 可随时暂停/取消</text>
+
+  <line x1="500" y1="540" x2="500" y2="575" stroke="#283593" stroke-width="3" marker-end="url(#arrowhead)"/>
+
+  <!-- Step 5 -->
+  <rect x="100" y="580" width="800" height="110" rx="12" fill="url(#s5)" filter="url(#shadow)"/>
+  <text x="130" y="610" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white">步骤 5：Agent 自动执行 (可视化反馈)</text>
+  <text x="130" y="638" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 面板实时显示：思考中 → 执行工具 → 结果观察</text>
+  <text x="600" y="610" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 每个元素自动高亮定位</text>
+  <text x="600" y="630" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 点击/输入/滚动实时可视化</text>
+  <text x="130" y="665" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• LLM 反思过程透明展示</text>
+  <text x="400" y="665" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 遇到不确定时可询问用户</text>
+
+  <line x1="500" y1="690" x2="500" y2="725" stroke="#283593" stroke-width="3" marker-end="url(#arrowhead)"/>
+
+  <!-- Step 6 -->
+  <rect x="100" y="730" width="800" height="80" rx="12" fill="url(#s6)" filter="url(#shadow)"/>
+  <text x="130" y="760" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white">步骤 6：查看结果 / 导出</text>
+  <text x="130" y="788" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 查看完整执行历史 (Reflection + Action + Observation)</text>
+  <text x="600" y="760" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• DeepSearch 可导出 Excel/ZIP</text>
+  <text x="600" y="780" font-family="Arial, sans-serif" font-size="13" fill="rgba(255,255,255,0.9)">• 截图与知识留存</text>
+
+  <line x1="500" y1="810" x2="500" y2="845" stroke="#283593" stroke-width="3" marker-end="url(#arrowhead)"/>
+
+  <!-- Step 7 -->
+  <rect x="100" y="850" width="800" height="40" rx="20" fill="url(#s7)" filter="url(#shadow)"/>
+  <text x="500" y="875" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#e65100" text-anchor="middle">完成！可继续输入新任务</text>
+</svg>

@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900">
+<rect width="800" height="900" fill="#f0f4f8"/>
+<text x="400" y="36" font-family="Arial" font-size="22" font-weight="bold" fill="#1a237e" text-anchor="middle">功能10: 外部 API 调用 - 操作流程</text>
+<rect x="275" y="58" width="250" height="38" rx="20" fill="#1565c0"/><text x="400" y="81" font-family="Arial" font-size="14" font-weight="bold" fill="white" text-anchor="middle">开始: 配置外部 API</text>
+<line x1="400" y1="96" x2="400" y2="118" stroke="#555" stroke-width="2"/><polygon points="397,118 403,118 400,124" fill="#555"/>
+<rect x="175" y="118" width="450" height="50" rx="6" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/><text x="400" y="137" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">添加外部 API 配置</text><text x="400" y="155" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">API 名称 | URL | 请求方法 | 认证方式</text>
+<line x1="400" y1="168" x2="400" y2="190" stroke="#555" stroke-width="2"/><polygon points="397,190 403,190 400,196" fill="#555"/>
+<rect x="175" y="190" width="450" height="50" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/><text x="400" y="209" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">配置认证信息</text><text x="400" y="227" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">API Key / Bearer Token / Basic Auth / OAuth</text>
+<line x1="400" y1="240" x2="400" y2="262" stroke="#555" stroke-width="2"/><polygon points="397,262 403,262 400,268" fill="#555"/>
+<rect x="250" y="262" width="300" height="38" rx="6" fill="#ffe0b2" stroke="#e65100" stroke-width="1.5"/><text x="400" y="285" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">测试 API 连通性</text>
+<line x1="400" y1="300" x2="400" y2="322" stroke="#555" stroke-width="2"/><polygon points="397,322 403,322 400,328" fill="#555"/>
+<polygon points="400,322 475,340 400,358 325,340" fill="#fff9c4" stroke="#f9a825" stroke-width="2"/><text x="400" y="345" font-family="Arial" font-size="12" fill="#f57f17" text-anchor="middle" font-weight="bold">连接成功?</text>
+<text x="520" y="326" font-family="Arial" font-size="12" fill="#2e7d32" font-weight="bold">是 -></text>
+<line x1="475" y1="340" x2="620" y2="340" stroke="#43a047" stroke-width="2"/>
+<polygon points="618,334 626,340 618,346" fill="#43a047"/>
+<rect x="620" y="320" width="150" height="38" rx="6" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="695" y="344" font-family="Arial" font-size="12" fill="#1b5e20" text-anchor="middle" font-weight="bold">保存 API 配置</text>
+<text x="260" y="326" font-family="Arial" font-size="12" fill="#c62828" font-weight="bold">否</text>
+<line x1="325" y1="340" x2="180" y2="340" stroke="#c62828" stroke-width="2"/>
+<polygon points="178,334 172,340 178,346" fill="#c62828"/>
+<rect x="20" y="320" width="160" height="38" rx="6" fill="#f8bbd0" stroke="#c62828" stroke-width="1.5"/>
+<text x="100" y="344" font-family="Arial" font-size="12" fill="#b71c1c" text-anchor="middle" font-weight="bold">检查配置重试</text>
+<text x="400" y="378" font-family="Arial" font-size="12" fill="#555" font-weight="bold">继续</text>
+<line x1="400" y1="358" x2="400" y2="395" stroke="#555" stroke-width="2"/><polygon points="397,395 403,395 400,401" fill="#555"/>
+<rect x="175" y="395" width="450" height="50" rx="6" fill="#e1bee7" stroke="#7b1fa2" stroke-width="1.5"/><text x="400" y="414" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">在任务中使用 API</text><text x="400" y="432" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">Agent 自动调用 API 获取/发送数据</text>
+<line x1="400" y1="445" x2="400" y2="467" stroke="#555" stroke-width="2"/><polygon points="397,467 403,467 400,473" fill="#555"/>
+<rect x="175" y="467" width="450" height="50" rx="6" fill="#f8bbd0" stroke="#c62828" stroke-width="1.5"/><text x="400" y="486" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">执行 API 调用</text><text x="400" y="504" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">请求发送 -> 等待响应 -> 解析结果</text>
+<line x1="400" y1="517" x2="400" y2="539" stroke="#555" stroke-width="2"/><polygon points="397,539 403,539 400,545" fill="#555"/>
+<rect x="175" y="539" width="450" height="50" rx="6" fill="#b2dfdb" stroke="#00695c" stroke-width="1.5"/><text x="400" y="558" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">处理响应数据</text><text x="400" y="576" font-family="Arial" font-size="11" fill="#555" text-anchor="middle">数据提取 / 格式转换 / 与页面数据合并</text>
+<line x1="400" y1="589" x2="400" y2="611" stroke="#555" stroke-width="2"/><polygon points="397,611 403,611 400,617" fill="#555"/>
+<rect x="250" y="611" width="300" height="38" rx="6" fill="#c5cae9" stroke="#283593" stroke-width="1.5"/><text x="400" y="634" font-family="Arial" font-size="13" text-anchor="middle" font-weight="bold">记录调用日志</text>
+<line x1="400" y1="649" x2="400" y2="671" stroke="#555" stroke-width="2"/><polygon points="397,671 403,671 400,677" fill="#555"/>
+<rect x="275" y="671" width="250" height="38" rx="20" fill="#43a047"/><text x="400" y="694" font-family="Arial" font-size="14" font-weight="bold" fill="white" text-anchor="middle">完成: API 集成就绪</text>
+<rect x="20" y="118" width="110" height="220" rx="6" fill="white" stroke="#ccc" stroke-width="1"/><text x="28" y="136" font-family="Arial" font-size="10" font-weight="bold" fill="#555">API 支持:</text><text x="28" y="154" font-family="Arial" font-size="9" fill="#333">  REST API</text><text x="28" y="171" font-family="Arial" font-size="9" fill="#333">  GraphQL</text><text x="28" y="188" font-family="Arial" font-size="9" fill="#333">  Webhook</text><text x="28" y="205" font-family="Arial" font-size="9" fill="#333">  Bearer Token</text><text x="28" y="222" font-family="Arial" font-size="9" fill="#333">  API Key</text><text x="28" y="239" font-family="Arial" font-size="9" fill="#333">  Basic Auth</text><text x="28" y="256" font-family="Arial" font-size="9" fill="#333">  请求超时</text><text x="28" y="273" font-family="Arial" font-size="9" fill="#333">  错误重试</text><text x="28" y="290" font-family="Arial" font-size="9" fill="#333">  限流控制</text><text x="28" y="307" font-family="Arial" font-size="9" fill="#333">  调用日志</text>
+</svg>

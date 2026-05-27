@@ -1,0 +1,470 @@
+# AutoMeta 项目说明文档
+
+## 1. 项目概述
+
+AutoMeta 是一款基于 AI 大语言模型的浏览器自动化扩展程序，用户只需输入自然语言指令，即可自动完成网页浏览、表单填写、数据抓取、流程操作等复杂任务。
+
+### 1.1 核心特性
+
+- **自然语言驱动**：用日常语言描述任务，AI 自动理解并执行
+- **多标签页协作**：同时管理多个浏览器标签页，跨页面完成任务
+- **智能元素识别**：自动发现页面上的可交互元素并编号标注
+- **可视化操作反馈**：实时高亮正在操作的元素，操作过程清晰可见
+- **批量测试执行**：支持 Excel 格式的测试用例批量自动化执行
+- **数据上报集成**：内置 NexusAgent 远程上报，支持任务追踪和模型调用统计
+
+### 1.2 技术栈
+
+| 类别 | 技术 |
+|------|------|
+| 运行时 | Chrome Extension MV3 |
+| 构建工具 | WXT（基于 Vite 的扩展构建框架） |
+| 前端框架 | React 18 + TypeScript |
+| UI 组件 | Radix UI + Tailwind CSS |
+| 扩展通信 | chrome.runtime.sendMessage / chrome.storage.local |
+| DOM 操作 | Content Script（main-world 注入） |
+| AI 接口 | 兼容 OpenAI API 的大语言模型 |
+
+---
+
+## 2. 项目架构
+
+### 2.1 Monorepo 结构
+
+```
+autometa-20260506/
+├── packages/
+│   ├── core/                    # 核心 Agent 引擎
+│   │   ├── PageAgentCore.ts     # ReAct 循环：观察 -> 思考 -> 执行
+│   │   ├── tools/               # 内置浏览器自动化工具集
+│   │   └── utils/               # 工具函数（ID生成、存储、上报）
+│   │
+│   ├── extension/               # Chrome 扩展入口
+│   │   ├── src/entrypoints/
+│   │   │   ├── background.ts    # Service Worker（消息路由、标签页管理）
+│   │   │   ├── content.ts       # Content Script（页面注入、DOM操作桥接）
+│   │   │   └── sidepanel/       # 侧边栏 UI（React）
+│   │   ├── src/agent/           # 扩展专属 Agent
+│   │   │   ├── MultiPageAgent.ts
+│   │   │   ├── RemotePageController.ts
+│   │   │   ├── RemotePageController.content.ts
+│   │   │   ├── TabsController.ts
+│   │   │   ├── tabTools.ts
+│   │   │   └── useAgent.ts
+│   │   └── src/modules/         # 独立模块（DeepSearch 等）
+│   │
+│   ├── page-controller/         # 页面控制器
+│   │   ├── PageController.ts    # 浏览器状态收集、DOM树构建
+│   │   ├── dom/                 # DOM树转换、元素索引化
+│   │   ├── actions.ts           # 元素操作（点击、输入等）
+│   │   └── getPageInfo.ts       # 页面信息提取
+│   │
+│   ├── llms/                    # 大模型客户端
+│   │   ├── OpenAIClient.ts      # OpenAI 兼容 API 客户端
+│   │   └── types.ts             # 类型定义
+│   │
+│   ├── page-agent/              # 独立 npm 包（核心+控制器）
+│   └── ui/                      # 共享 UI 组件
+│
+├── dist-extension/              # 构建产物
+└── package.json                 # 根配置（pnpm workspace）
+```
+
+### 2.2 技术架构图
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                        Chrome Extension MV3                      │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  ┌─────────────────┐    ┌──────────────────┐                    │
+│  │   SidePanel UI   │    │  Background SW   │                    │
+│  │  (React 组件)    │◄──►│  (Service Worker)│                    │
+│  │                 │    │                  │                    │
+│  │ - Chat Input    │    │ - 消息路由       │                    │
+│  │ - Config Panel  │    │ - 标签页管理     │                    │
+│  │ - History View  │    │ - Tab Screenshots│                    │
+│  └───────┬─────────┘    └──────┬───────────┘                    │
+│          │                     │                                 │
+│          │ chrome.runtime      │ chrome.runtime                  │
+│          │ .sendMessage        │ .sendMessage                    │
+│          ▼                     ▼                                 │
+│  ┌───────────────────────────────────────────┐                   │
+│  │          Content Script (每个页面)         │                   │
+│  │  ┌─────────────────────────────────────┐  │                   │
+│  │  │  RemotePageController.content.ts    │  │                   │
+│  │  │  ┌──────────────────────────────┐   │  │                   │
+│  │  │  │     PageController            │   │  │                   │
+│  │  │  │  ┌────────────────────────┐   │   │  │                   │
+│  │  │  │  │  DOM Tree Builder      │   │   │  │                   │
+│  │  │  │  │  (buildDomTree)        │   │   │  │                   │
+│  │  │  │  └────────────────────────┘   │   │  │                   │
+│  │  │  │  ┌────────────────────────┐   │   │  │                   │
+│  │  │  │  │  Element Indexer       │   │   │  │                   │
+│  │  │  │  │  (isInteractiveElement) │   │   │  │                   │
+│  │  │  │  └────────────────────────┘   │   │  │                   │
+│  │  │  │  ┌────────────────────────┐   │   │  │                   │
+│  │  │  │  │  Actions (click/input) │   │   │  │                   │
+│  │  │  │  └────────────────────────┘   │   │  │                   │
+│  │  │  └──────────────────────────────┘   │  │                   │
+│  │  └─────────────────────────────────────┘  │                   │
+│  └───────────────────────────────────────────┘                   │
+│                                                                  │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  ┌─────────────────────────────────────────────────────────┐    │
+│  │                   PageAgentCore (核心引擎)               │    │
+│  │  ┌─────────────┐  ┌──────────────┐  ┌────────────────┐  │    │
+│  │  │  Observe    │  │    Think     │  │     Act        │  │    │
+│  │  │  获取浏览器  │  │  LLM调用     │  │  执行工具操作   │  │    │
+│  │  │  状态+DOM   │─►│  生成下一步   │─►│  (点击/输入/   │  │    │
+│  │  │  文本       │  │  动作         │  │  导航/滚动等)  │  │    │
+│  │  └─────────────┘  └──────────────┘  └────────────────┘  │    │
+│  └─────────────────────────────────────────────────────────┘    │
+│                                                                  │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  ┌──────────────────────┐    ┌──────────────────────────────┐   │
+│  │   LLM (OpenAI兼容)   │    │   NexusAgent (远程服务器)    │   │
+│  │                      │    │                              │   │
+│  │ - 任务理解          │    │ - /trpc/registerRun          │   │
+│  │ - 工具选择           │    │ - /trpc/pushMessage          │   │
+│  │ - 结果评估           │    │ - /v1/traces (OTLP Span)     │   │
+│  │                      │    │                              │   │
+│  └──────────────────────┘    └──────────────────────────────┘   │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### 2.3 模块依赖关系
+
+```
+extension
+  ├── core (PageAgentCore, tools, utils)
+  │     ├── llms (OpenAIClient)
+  │     └── page-controller
+  └── ui (共享组件)
+
+page-agent (npm 独立包)
+  ├── core
+  └── page-controller
+```
+
+---
+
+## 3. 核心引擎说明
+
+### 3.1 ReAct 循环（PageAgentCore）
+
+PageAgentCore 是项目的核心引擎，实现了 **ReAct**（Reasoning + Acting）循环：
+
+```
+┌──────────┐    ┌──────────┐    ┌──────────┐
+│ Observe   │───►│ Think    │───►│ Act      │
+│ 观察状态   │    │ LLM思考  │    │ 执行工具  │
+└──────────┘    └──────────┘    └──────────┘
+      ▲                                    │
+      │                                    │
+      └────────────────────────────────────┘
+                    循环直到 done
+```
+
+**每个步骤执行流程**：
+
+1. **Observe（观察）**
+   - 调用 `pageController.getBrowserState()` 获取当前页面状态
+   - `updateTree()` 遍历 DOM 树，识别所有可交互元素
+   - 为每个可交互元素分配递增序号 `[0]`, `[1]`, `[2]`...
+   - 生成 LLM 可读的文本描述（`[N]<tag attr=value >text />`）
+
+2. **Think（思考）**
+   - 将用户任务 + 浏览器状态 + 历史对话传给 LLM
+   - LLM 输出包含反思（evaluation_previous_goal / memory / next_goal）
+   - LLM 选择要执行的工具及其参数
+
+3. **Act（执行）**
+   - 根据 LLM 选择执行对应工具（click_element / input_text / open_new_tab 等）
+   - 等待工具执行完成，记录结果到历史
+   - 进入下一步循环，直到 LLM 输出 `done` 动作
+
+**循环终止条件**：
+- LLM 输出 `done` 动作（success=true 表示成功，success=false 表示失败）
+- 达到最大步数限制（默认 40 步）
+- 用户手动停止（`stop()`）
+- 发生不可恢复的错误
+
+### 3.2 工具集（Tools）
+
+内置工具分为两类：
+
+#### 页面操作工具（PageController）
+
+| 工具名 | 功能 | 参数 |
+|--------|------|------|
+| `click_element_by_index` | 点击指定序号的元素 | `index: number` |
+| `input_text` | 在指定序号元素中输入文本 | `index: number, text: string` |
+| `select_dropdown_option` | 选择下拉菜单选项 | `index: number, text: string` |
+| `scroll` | 垂直滚动页面 | `direction: 'up'/'down', amount: number` |
+| `scroll_horizontally` | 水平滚动页面 | `direction: 'left'/'right', amount: number` |
+| `execute_javascript` | 在当前页执行 JS 代码 | `javascript: string` |
+| `wait` | 等待指定秒数 | `time: number` |
+| `done` | 完成任务 | `text: string, success: boolean` |
+| `ask_user` | 向用户提问（可选启用） | `question: string` |
+
+#### 标签页管理工具（TabTools）
+
+| 工具名 | 功能 | 参数 |
+|--------|------|------|
+| `open_new_tab` | 在新标签页打开 URL | `url: string` |
+| `switch_to_tab` | 切换到指定标签页 | `tab_id: number` |
+| `close_tab` | 关闭指定标签页 | `tab_id: number` |
+
+### 3.3 元素识别与索引化
+
+详见《可见元素逻辑.txt》，核心判断流程：
+
+```
+元素是否可交互？
+  ├─ 黑白名单过滤
+  ├─ 光标样式检查（pointer, text, move 等 27 种）
+  ├─ 原生标签检查（a, button, input, select, textarea 等 12 种）
+  ├─ 禁用状态排除（disabled, readonly, inert）
+  ├─ 可编辑区域（contenteditable）
+  ├─ 下拉/菜单增强（dropdown-toggle, aria-haspopup）
+  ├─ ARIA 角色（button, menu, checkbox, tab 等 17 种）
+  ├─ 事件监听器（click, mousedown, onchange 等）
+  ├─ 可滚动元素
+  └─ 以上都不满足 -> 不可交互
+
+通过判断后还需满足：
+  - 可见（有实际尺寸，非 display:none）
+  - 顶层（不被其他元素遮挡）
+  - 在视口范围内
+  - 非排除标签（svg, script, style 等）
+```
+
+---
+
+## 4. 通信架构
+
+### 4.1 扩展内通信
+
+```
+SidePanel / Content Script          Background Service Worker
+       │                                    │
+       │  chrome.runtime.sendMessage()     │
+       │──────────────────────────────────►│
+       │  { action: 'get_browser_state' }  │
+       │                                    │
+       │  chrome.runtime.sendMessage()     │
+       │◄──────────────────────────────────│
+       │  { result: browserState }         │
+```
+
+### 4.2 内容脚本注入方式
+
+- **Content Script（isolated world）**：接收消息，转发给 PageController
+- **Main World Script**：通过 `document.createElement('script')` 注入，直接访问页面 DOM
+- **背景 Service Worker**：处理消息路由，管理标签页状态
+
+---
+
+## 5. 功能模块详解
+
+### 5.1 侧边栏 UI（SidePanel）
+
+```
+┌─────────────────────────────┐
+│  AutoMeta         [●][历史][⚙] │  ← Header：状态指示 + 历史 + 设置
+├─────────────────────────────┤
+│                             │
+│  ┌───────────────────────┐  │
+│  │ 任务执行中...          │  │  ← 活动状态展示
+│  │ 正在点击元素 [3]       │  │
+│  └───────────────────────┘  │
+│                             │
+│  对话历史区域                │  ← 用户输入 / Agent 回复历史
+│                             │
+├─────────────────────────────┤
+│  ┌───────────────────────┐  │
+│  │ 输入任务并按 Enter 发送 │  │  ← 输入框
+│  └───────────────────────┘  │
+└─────────────────────────────┘
+```
+
+**支持的命令**：
+- 直接输入自然语言任务 → 执行自动化操作
+- 输入 `执行测试用例` → 打开 xlsx 文件批量执行测试用例
+- 输入 `刷新页面` → 刷新当前标签页
+
+### 5.2 设置面板（ConfigPanel）
+
+| 配置项 | 说明 |
+|--------|------|
+| API Key | 大模型 API 密钥 |
+| Base URL | API 地址（支持 OpenAI 兼容端点） |
+| Model | 模型名称 |
+| 语言 | 界面语言（System / English / 中文） |
+| 最大步数 | 单任务最大执行步数（默认 40） |
+| 系统指令 | 自定义系统提示词 |
+
+### 5.3 测试用例执行
+
+**流程**：
+```
+1. 用户输入 "执行测试用例"
+2. 打开文件选择器（选择 .xlsx 文件）
+3. 读取 Excel 中"操作步骤"列
+4. 跳过已标记的行（【已通过】、【失败次数超过三次】、【超时5分钟】）
+5. 确认执行数量
+6. 逐条执行（每条最多重试 3 次，单次超时 5 分钟）
+7. 每条执行后截图
+8. 间隔 1 秒后执行下一条
+9. 完成后下载：
+   - test_results-yyyy-MM-dd-HH-mm-ss.xlsx（结果写入"测试结果"列）
+   - test_case_screenshots.zip（所有截图打包）
+10. 弹窗显示汇总统计
+```
+
+### 5.4 NexusAgent 数据上报
+
+支持三种上报方式：
+
+| 接口 | 功能 | 格式 |
+|------|------|------|
+| `/trpc/registerRun` | 创建/更新 Run 实例 | tRPC JSON |
+| `/trpc/pushMessage` | 上报对话消息 | tRPC JSON |
+| `/v1/traces` | 上报模型调用统计 | OTLP 标准格式 |
+
+**上报时机**：
+- 任务开始：创建 Run + 上报用户消息 + task_started Span
+- LLM 每次调用：上报 llm_chat Span（含 token 用量）
+- 工具每次执行：上报 tool_xxx Span
+- 任务结束：上报 Agent 回复 + changeRunStatus('done') + task_finished Span
+
+**设计原则**：所有上报均为 fire-and-forget 异步调用，不阻塞主流程。
+
+---
+
+## 6. 使用流程
+
+### 6.1 安装扩展
+
+1. 打开 Chrome 浏览器，进入 `chrome://extensions/`
+2. 启用"开发者模式"
+3. 点击"加载已解压的扩展程序"
+4. 选择 `dist-extension/.output/chrome-mv3/` 目录
+5. 扩展安装成功，工具栏出现 AutoMeta 图标
+
+### 6.2 首次配置
+
+1. 点击工具栏 AutoMeta 图标，打开侧边栏
+2. 点击设置按钮（⚙）
+3. 填写 API Key、Base URL、Model 等 LLM 配置
+4. 保存配置
+
+### 6.3 执行任务
+
+1. 在输入框中输入任务描述，例如："帮我搜索北京今天天气"
+2. 按 Enter 或点击发送按钮
+3. Agent 开始执行，页面会出现彩色数字标签标注可交互元素
+4. 观察执行过程，可随时点击停止
+5. 任务完成后，Agent 会给出总结回复
+
+### 6.4 执行测试用例
+
+1. 确保 Excel 文件包含"操作步骤"列
+2. 在输入框中输入 `执行测试用例`
+3. 选择 xlsx 文件
+4. 确认执行数量后开始
+5. 执行完成后下载结果文件和截图
+
+---
+
+## 7. 技术亮点
+
+### 7.1 智能元素识别
+
+通过 9 层判断逻辑，覆盖了绝大多数网页交互场景：
+- 不仅识别标准 HTML 标签，还能识别通过 ARIA 角色、CSS 样式、事件监听定义的自定义交互元素
+- 光标样式检测可捕获大量使用 CSS 模拟交互样式的元素
+- 事件监听器检测（DevTools API）可识别动态绑定的交互元素
+
+### 7.2 跨标签页协作
+
+- Background Service Worker 统一管理所有标签页
+- 每个标签页注入独立 Content Script 和 PageController
+- 通过 `chrome.runtime.sendMessage` 实现跨进程通信
+- Agent 可在任务执行中动态打开/切换/关闭标签页
+
+### 7.3 非阻塞上报设计
+
+- 所有 NexusAgent 上报均为 fire-and-forget
+- 失败时缓存到本地（chrome.storage.local），网络恢复后自动补发
+- 重试机制（最多 2 次，间隔递增）不影响主流程执行
+
+### 7.4 可扩展工具系统
+
+- 工具通过 `MacroTool` 统一包装，每个工具带 Zod schema 定义
+- 支持动态注入自定义工具（如 TabTools 在扩展中动态添加）
+- LLM 通过统一的工具描述选择执行，无需修改核心引擎
+
+---
+
+## 8. 构建与部署
+
+### 8.1 构建命令
+
+```bash
+# 安装依赖
+pnpm install
+
+# 构建全部
+pnpm build
+
+# 仅构建扩展
+pnpm build:ext
+
+# 开发模式（热重载）
+pnpm dev
+```
+
+### 8.2 构建产物
+
+```
+dist-extension/.output/chrome-mv3/
+├── manifest.json              # 扩展清单
+├── background.js              # Service Worker
+├── sidepanel.html             # 侧边栏页面
+├── content-scripts/
+│   └── content.js             # Content Script
+├── main-world.js              # Main World 注入脚本
+├── security-capture-main-world.js  # 安全采集脚本
+├── chunks/
+│   └── sidepanel-xxxxx.js     # 侧边栏 React 组件
+└── _locales/                  # 国际化
+```
+
+---
+
+## 9. 关键文件索引
+
+| 文件 | 角色 |
+|------|------|
+| `packages/core/src/PageAgentCore.ts` | ReAct 核心循环 |
+| `packages/core/src/tools/index.ts` | 内置工具定义 |
+| `packages/core/src/utils/nexusReporter.ts` | 远程数据上报 |
+| `packages/core/src/utils/idManager.ts` | 唯一 ID 生成 |
+| `packages/core/src/utils/storage.ts` | 跨环境存储 |
+| `packages/extension/src/agent/MultiPageAgent.ts` | 扩展 Agent |
+| `packages/extension/src/agent/useAgent.ts` | React Hook 桥接 |
+| `packages/extension/src/agent/RemotePageController.ts` | Agent 侧页面代理 |
+| `packages/extension/src/agent/RemotePageController.content.ts` | Content Script 页面控制器 |
+| `packages/extension/src/agent/TabsController.ts` | 标签页管理 |
+| `packages/extension/src/agent/tabTools.ts` | 标签页工具 |
+| `packages/extension/src/entrypoints/sidepanel/App.tsx` | 侧边栏主入口 |
+| `packages/extension/src/entrypoints/sidepanel/components/ConfigPanel.tsx` | 设置面板 |
+| `packages/page-controller/src/PageController.ts` | 页面控制器 |
+| `packages/page-controller/src/dom/dom_tree/index.js` | DOM 树构建与元素索引 |
+| `packages/page-controller/src/actions.ts` | 元素操作实现 |
+| `packages/llms/src/OpenAIClient.ts` | LLM 客户端 |

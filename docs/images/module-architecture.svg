@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f5f0ff;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#ede8f5;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="coreG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="llmsG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#43e97b;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#38f9d7;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="ctrlG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#fa709a;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#fee140;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="uiG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a18cd1;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#fbc2eb;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="extG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="paG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1"/>
+    </linearGradient>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+  </defs>
+
+  <rect width="1000" height="700" rx="12" fill="url(#bg)"/>
+  <text x="500" y="38" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#2c3e50" text-anchor="middle">AutoMeta 模块架构图</text>
+  <text x="500" y="60" font-family="Arial, sans-serif" font-size="12" fill="#666" text-anchor="middle">Monorepo · npm workspaces · 7 个包</text>
+
+  <!-- core -->
+  <rect x="350" y="200" width="300" height="110" rx="10" fill="url(#coreG)" filter="url(#shadow)"/>
+  <text x="500" y="235" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">AutoMeta Core</text>
+  <text x="500" y="258" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.85)" text-anchor="middle">AgentCore | ReAct Loop | Tools</text>
+  <text x="500" y="275" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.85)" text-anchor="middle">Event System | History | Activity</text>
+  <text x="500" y="292" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.85)" text-anchor="middle">NexusReporter | IDManager | Storage</text>
+
+  <!-- llms -->
+  <rect x="30" y="350" width="200" height="90" rx="10" fill="url(#llmsG)" filter="url(#shadow)"/>
+  <text x="130" y="385" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">AutoMeta LLMs</text>
+  <text x="130" y="405" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.85)" text-anchor="middle">LLM Client | OpenAI API</text>
+  <text x="130" y="422" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.85)" text-anchor="middle">Retry | Token Tracking</text>
+
+  <!-- controller -->
+  <rect x="270" y="350" width="220" height="90" rx="10" fill="url(#ctrlG)" filter="url(#shadow)"/>
+  <text x="380" y="385" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">AutoMeta Controller</text>
+  <text x="380" y="405" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.85)" text-anchor="middle">Flat DOM Tree | SimulatorMask</text>
+  <text x="380" y="422" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.85)" text-anchor="middle">DOM Actions | Dehydration</text>
+
+  <!-- ui -->
+  <rect x="530" y="350" width="200" height="90" rx="10" fill="url(#uiG)" filter="url(#shadow)"/>
+  <text x="630" y="385" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">AutoMeta UI</text>
+  <text x="630" y="405" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.85)" text-anchor="middle">Panel | i18n | CSS Modules</text>
+  <text x="630" y="422" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.85)" text-anchor="middle">PanelAgentAdapter</text>
+
+  <!-- extension -->
+  <rect x="770" y="350" width="200" height="90" rx="10" fill="url(#extG)" filter="url(#shadow)"/>
+  <text x="870" y="385" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">AutoMeta Extension</text>
+  <text x="870" y="405" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.85)" text-anchor="middle">WXT + React | SidePanel</text>
+  <text x="870" y="422" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.85)" text-anchor="middle">DeepSearch | MultiPage</text>
+
+  <!-- main entry -->
+  <rect x="350" y="480" width="300" height="80" rx="10" fill="url(#paG)" filter="url(#shadow)"/>
+  <text x="500" y="515" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="white" text-anchor="middle">AutoMeta 主入口</text>
+  <text x="500" y="535" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.85)" text-anchor="middle">extends AgentCore + Panel</text>
+  <text x="500" y="552" font-family="Arial, sans-serif" font-size="11" fill="rgba(255,255,255,0.85)" text-anchor="middle">IIFE Demo / NPM Package</text>
+
+  <!-- website -->
+  <rect x="350" y="595" width="300" height="60" rx="10" fill="#e0e7ff" filter="url(#shadow)" stroke="#667eea" stroke-width="2"/>
+  <text x="500" y="630" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#667eea" text-anchor="middle">AutoMeta 文档站点</text>
+
+  <!-- arrows -->
+  <line x1="430" y1="310" x2="170" y2="350" stroke="#555" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="460" y1="310" x2="360" y2="350" stroke="#555" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="540" y1="310" x2="600" y2="350" stroke="#555" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="570" y1="310" x2="830" y2="350" stroke="#555" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="180" y1="440" x2="400" y2="480" stroke="#555" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="380" y1="440" x2="440" y2="480" stroke="#555" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="600" y1="440" x2="560" y2="480" stroke="#555" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="800" y1="440" x2="520" y2="480" stroke="#555" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="500" y1="560" x2="500" y2="595" stroke="#555" stroke-width="2" marker-end="url(#arrowhead)"/>
+
+  <!-- Legend -->
+  <rect x="30" y="580" width="230" height="105" rx="8" fill="white" stroke="#ddd" stroke-width="1"/>
+  <text x="45" y="605" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">图例</text>
+  <rect x="45" y="615" width="16" height="10" rx="2" fill="url(#coreG)"/>
+  <text x="70" y="624" font-family="Arial, sans-serif" font-size="10" fill="#555">核心模块</text>
+  <rect x="45" y="633" width="16" height="10" rx="2" fill="url(#paG)"/>
+  <text x="70" y="642" font-family="Arial, sans-serif" font-size="10" fill="#555">主入口</text>
+  <rect x="45" y="651" width="16" height="10" rx="2" fill="#e0e7ff" stroke="#667eea" stroke-width="1"/>
+  <text x="70" y="660" font-family="Arial, sans-serif" font-size="10" fill="#555">文档站点</text>
+  <line x1="45" y1="675" x2="70" y2="675" stroke="#555" stroke-width="2"/>
+  <text x="75" y="678" font-family="Arial, sans-serif" font-size="10" fill="#555">依赖关系</text>
+</svg>
